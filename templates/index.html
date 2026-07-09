@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}仪表盘{% endblock %}
+
+{% block content %}
+
+<div class="page-title">安全运营仪表盘</div>
+
+<!-- ====== Stats Row ====== -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon icon-alert">🔔</div>
+        <div class="stat-info">
+            <div class="stat-value" data-count="1247">1,247</div>
+            <div class="stat-label">今日告警总数</div>
+            <div class="stat-change change-down">↓ 12% 较昨日</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon icon-threat">⚠</div>
+        <div class="stat-info">
+            <div class="stat-value" data-count="23">23</div>
+            <div class="stat-label">确认威胁事件</div>
+            <div class="stat-change change-up">↑ 3 需关注</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon icon-asset">◈</div>
+        <div class="stat-info">
+            <div class="stat-value" data-count="586">586</div>
+            <div class="stat-label">受监控资产</div>
+            <div class="stat-change" style="color:var(--text-muted)">1,200 总资产</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon icon-compliance">✓</div>
+        <div class="stat-info">
+            <div class="stat-value">85<span style="font-size:14px;color:var(--text-secondary);font-weight:400">%</span></div>
+            <div class="stat-label">合规基线得分</div>
+            <div class="stat-change change-up">↑ 2% 较上周</div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== Agent Cluster Cards ====== -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-title">智能体集群</div>
+        <a href="/agents" class="section-link">查看全部 →</a>
+    </div>
+    <div class="agent-grid">
+        <div class="agent-card">
+            <div class="agent-avatar av-ops">📝</div>
+            <div class="agent-name">OpsAgent</div>
+            <div class="agent-role">运营智能体 · 报告生成</div>
+            <span class="agent-status-badge status-active">运行中</span>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar av-detect">🔍</div>
+            <div class="agent-name">DetectAgent</div>
+            <div class="agent-role">检测智能体 · 误报剔除</div>
+            <span class="agent-status-badge status-active">运行中</span>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar av-judge">⚖</div>
+            <div class="agent-name">JudgeAgent</div>
+            <div class="agent-role">研判智能体 · 漏洞闭环</div>
+            <span class="agent-status-badge status-active">运行中</span>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar av-response">🛡</div>
+            <div class="agent-name">ResponseAgent</div>
+            <div class="agent-role">处置智能体 · 自动响应</div>
+            <span class="agent-status-badge status-idle">待命中</span>
+        </div>
+        <div class="agent-card">
+            <div class="agent-avatar av-compliance">☰</div>
+            <div class="agent-name">ComplianceAgent</div>
+            <div class="agent-role">合规智能体 · 基线检查</div>
+            <span class="agent-status-badge status-idle">待命中</span>
+        </div>
+    </div>
+</div>
+
+<!-- ====== Alerts + Attack Chain ====== -->
+<div class="two-col">
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">最近告警</div>
+            <a href="/alerts" class="section-link">查看全部 →</a>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>时间</th>
+                        <th>告警类型</th>
+                        <th>来源 IP</th>
+                        <th>等级</th>
+                        <th>状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color:var(--text-muted)">14:32:15</td>
+                        <td>SQL 注入尝试</td>
+                        <td style="font-family:SFMono-Regular,Consolas,monospace;font-size:12px">10.23.45.67</td>
+                        <td><span class="sev-badge sev-high">HIGH</span></td>
+                        <td><span class="status-badge status-active">已处置</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--text-muted)">14:28:02</td>
+                        <td>可疑 PowerShell 执行</td>
+                        <td style="font-family:SFMono-Regular,Consolas,monospace;font-size:12px">192.168.1.105</td>
+                        <td><span class="sev-badge sev-critical">CRITICAL</span></td>
+                        <td><span class="status-badge status-idle">研判中</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--text-muted)">14:15:47</td>
+                        <td>端口扫描行为</td>
+                        <td style="font-family:SFMono-Regular,Consolas,monospace;font-size:12px">172.16.8.23</td>
+                        <td><span class="sev-badge sev-medium">MEDIUM</span></td>
+                        <td><span class="status-badge status-pending">监控中</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--text-muted)">14:01:33</td>
+                        <td>暴力破解登录</td>
+                        <td style="font-family:SFMono-Regular,Consolas,monospace;font-size:12px">10.23.45.67</td>
+                        <td><span class="sev-badge sev-high">HIGH</span></td>
+                        <td><span class="status-badge status-active">已处置</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--text-muted)">13:45:19</td>
+                        <td>异常 DNS 查询</td>
+                        <td style="font-family:SFMono-Regular,Consolas,monospace;font-size:12px">192.168.2.50</td>
+                        <td><span class="sev-badge sev-low">LOW</span></td>
+                        <td><span class="status-badge status-pending">已忽略</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">攻击链可视化</div>
+        </div>
+        <div class="placeholder-card" style="min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div class="placeholder-icon">◈</div>
+            <div class="placeholder-title">ATT&CK 攻击链还原</div>
+            <div class="placeholder-desc">多源告警关联 · 攻击路径重建 · 战术阶段映射</div>
+            <div class="pipeline-flow" style="margin-top:16px">
+                <span class="pipeline-step">侦察</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step">武器化</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step">投递</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step">利用</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step">C2</span>
+                <span class="pipeline-arrow">→</span>
+                <span class="pipeline-step">目标达成</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== SuperAgent Core ====== -->
+<div class="section">
+    <div class="section-header">
+        <div class="section-title">SuperAgent 编排引擎</div>
+    </div>
+    <div class="mini-card-grid">
+        <div class="mini-card">
+            <div class="mini-name">NLU 意图理解</div>
+            <span class="agent-status-badge status-active">就绪</span>
+        </div>
+        <div class="mini-card">
+            <div class="mini-name">CoT 思维链推理</div>
+            <span class="agent-status-badge status-active">就绪</span>
+        </div>
+        <div class="mini-card">
+            <div class="mini-name">Planner 任务规划</div>
+            <span class="agent-status-badge status-active">就绪</span>
+        </div>
+        <div class="mini-card">
+            <div class="mini-name">Tool Hub 工具调度</div>
+            <span class="agent-status-badge status-idle">待命</span>
+        </div>
+        <div class="mini-card">
+            <div class="mini-name">ReAct 自主循环</div>
+            <span class="agent-status-badge status-idle">待命</span>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

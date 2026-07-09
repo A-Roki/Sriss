@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}系统状态{% endblock %}
+
+{% block content %}
+
+<div class="page-title">系统状态</div>
+
+<div class="status-grid">
+    <div class="status-card">
+        <div class="label">运行模式</div>
+        <div class="value ok">{{ env_mode }}</div>
+    </div>
+    <div class="status-card">
+        <div class="label">数据库</div>
+        <div class="value ok">{% if env_mode == 'DEV' %}SQLite{% else %}PostgreSQL{% endif %}</div>
+    </div>
+    <div class="status-card">
+        <div class="label">向量存储</div>
+        <div class="value ok">{% if env_mode == 'DEV' %}SimpleVectorStore{% else %}Milvus{% endif %}</div>
+    </div>
+    <div class="status-card">
+        <div class="label">缓存</div>
+        <div class="value ok">{% if env_mode == 'DEV' %}MemoryCache{% else %}Redis{% endif %}</div>
+    </div>
+    <div class="status-card">
+        <div class="label">API 版本</div>
+        <div class="value">{{ version }}</div>
+    </div>
+    <div class="status-card">
+        <div class="label">API 文档</div>
+        <div class="value"><a href="/docs">访问 Swagger →</a></div>
+    </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+    <div class="section-title" style="margin-bottom:12px">四层架构</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:40px">层级</th>
+                    <th>名称</th>
+                    <th>核心组件</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600">L1</td>
+                    <td>平台基础层</td>
+                    <td style="color:var(--text-secondary)">运营GPT · 检测GPT · 低代码引擎 · RAG知识库 · 安全工具集 · 数据总线</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600">L2</td>
+                    <td>智能体集群层</td>
+                    <td style="color:var(--text-secondary)">OpsAgent · DetectAgent · JudgeAgent · ResponseAgent · ComplianceAgent</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600">L3</td>
+                    <td>SuperAgent编排层</td>
+                    <td style="color:var(--text-secondary)">CoT引擎 · Planner · Tool Hub · ReAct执行器 · Verifier</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600">L4</td>
+                    <td>应用交互层</td>
+                    <td style="color:var(--text-secondary)">Web控制台 · API网关 · 企业微信/钉钉通知 · 禅道/Jira工单集成</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

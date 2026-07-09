@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}知识库{% endblock %}
+
+{% block content %}
+
+<div class="page-title">安全知识库矩阵</div>
+
+<div class="knowledge-grid">
+    <div class="kb-card">
+        <div class="kb-icon">◈</div>
+        <div class="kb-name">漏洞知识库</div>
+        <div class="kb-desc">CVE / CNVD / CNNVD 全量漏洞数据，每日增量同步</div>
+        <div class="kb-meta">NVD · CNNVD · 商业情报源</div>
+        <div style="margin-top:6px"><span class="agent-status-badge status-active">186,432 条</span></div>
+    </div>
+
+    <div class="kb-card">
+        <div class="kb-icon">◎</div>
+        <div class="kb-name">技战术知识库</div>
+        <div class="kb-desc">MITRE ATT&CK v16+ 全图谱，攻击行为分类与映射</div>
+        <div class="kb-meta">MITRE 官方</div>
+        <div style="margin-top:6px"><span class="agent-status-badge status-active">14 战术 · 201 技术</span></div>
+    </div>
+
+    <div class="kb-card">
+        <div class="kb-icon">⚖</div>
+        <div class="kb-name">监管政策库</div>
+        <div class="kb-desc">等保2.0 / 关基条例 / 数据安全法 / ISO 27001</div>
+        <div class="kb-meta">官方发布渠道 · 法规发布后 48h 更新</div>
+        <div style="margin-top:6px"><span class="agent-status-badge status-active">3 部法规</span></div>
+    </div>
+
+    <div class="kb-card">
+        <div class="kb-icon">●</div>
+        <div class="kb-name">0day / 高危漏洞库</div>
+        <div class="kb-desc">商业情报 + 开源社区实时监控，小时级更新</div>
+        <div class="kb-meta">商业情报源 · GitHub · NVD</div>
+        <div style="margin-top:6px"><span class="agent-status-badge status-active">实时监控中</span></div>
+    </div>
+
+    <div class="kb-card">
+        <div class="kb-icon">▣</div>
+        <div class="kb-name">处置预案库</div>
+        <div class="kb-desc">SOAR 剧本 / 历史案例 / 最佳实践，事件驱动更新</div>
+        <div class="kb-meta">内部案例积累 · 社区</div>
+        <div style="margin-top:6px"><span class="agent-status-badge status-idle">48 条预案</span></div>
+    </div>
+
+    <div class="kb-card">
+        <div class="kb-icon">⊞</div>
+        <div class="kb-name">资产指纹库</div>
+        <div class="kb-desc">CMDB / 扫描结果，随资产变更实时更新</div>
+        <div class="kb-meta">内部 CMDB · Nmap</div>
+        <div style="margin-top:6px"><span class="agent-status-badge status-active">1,200 条</span></div>
+    </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+    <div class="section-title" style="margin-bottom:12px">RAG 检索增强生成管线</div>
+    <div class="placeholder-card">
+        <div class="pipeline-flow">
+            <span class="pipeline-step">意图识别</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">查询重写</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">多路召回</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">Reranker 重排序</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">幻觉校验</span><span class="pipeline-arrow">→</span>
+            <span class="pipeline-step">答案生成</span>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--text-muted)">
+            BGE-M3 向量检索 + BM25 关键词 → Cross-Encoder Reranker → 事实一致性检测 → 带引用答案
+        </div>
+    </div>
+</div>
+
+{% endblock %}

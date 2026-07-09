@@ -1,31 +1,34 @@
 """
 SwissSecAgent
-FastAPI 应用入口
+FastAPI Application Entry Point
 """
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 from config.settings import settings
 from app.utils.database import init_db
 
+templates = Jinja2Templates(directory="templates")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """应用启动/关闭时的生命周期管理"""
-    # 启动时：初始化数据库
+    """Application startup/shutdown lifecycle"""
     init_db()
     print(f"  [OK] Database: {'SQLite (DEV)' if settings.IS_DEV else 'PostgreSQL (PROD)'}")
     print(f"  [OK] Vector Store: {'ChromaDB (DEV)' if settings.IS_DEV else 'Milvus (PROD)'}")
     print(f"  [OK] Cache: {'Memory (DEV)' if settings.IS_DEV else 'Redis (PROD)'}")
+    print(f"  [OK] Dashboard: http://localhost:8000")
     print(f"  [OK] API Docs: http://localhost:8000/docs")
     yield
-    # 关闭时：清理资源（如果需要）
 
 
 app = FastAPI(
     title="SwissSecAgent",
-    description="面向安全运营的多智能体协同威胁检测与自动响应平台",
+    description="Multi-Agent Collaborative Threat Detection & Auto-Response Platform",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -38,20 +41,77 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-@app.get("/", tags=["Health"])
-async def root():
-    return {"status": "ok", "service": "SwissSecAgent", "version": "0.1.0"}
+# Static files (CSS, JS)
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
-@app.get("/health", tags=["Health"])
+def _ctx(request: Request) -> dict:
+    """Shared template context"""
+    return {
+        "request": request,
+        "env_mode": settings.ENV,
+        "version": settings.VERSION,
+    }
+
+
+# ===========================================================
+# Page Routes (Frontend)
+# ===========================================================
+
+@app.get("/", tags=["Pages"])
+async def dashboard(request: Request):
+    """Main security operations dashboard"""
+    return templates.TemplateResponse(request, "index.html", _ctx(request))
+
+
+@app.get("/agents", tags=["Pages"])
+async def agents_page(request: Request):
+    """Agent cluster management page"""
+    return templates.TemplateResponse(request, "pages/agents.html", _ctx(request))
+
+
+@app.get("/alerts", tags=["Pages"])
+async def alerts_page(request: Request):
+    """Alert management page"""
+    return templates.TemplateResponse(request, "pages/alerts.html", _ctx(request))
+
+
+@app.get("/vulnerabilities", tags=["Pages"])
+async def vulnerabilities_page(request: Request):
+    """Vulnerability management page"""
+    return templates.TemplateResponse(request, "pages/vulnerabilities.html", _ctx(request))
+
+
+@app.get("/compliance", tags=["Pages"])
+async def compliance_page(request: Request):
+    """Compliance check page"""
+    return templates.TemplateResponse(request, "pages/compliance.html", _ctx(request))
+
+
+@app.get("/knowledge", tags=["Pages"])
+async def knowledge_page(request: Request):
+    """Knowledge base page"""
+    return templates.TemplateResponse(request, "pages/knowledge.html", _ctx(request))
+
+
+@app.get("/status-page", tags=["Pages"])
+async def status_page(request: Request):
+    """System status page"""
+    return templates.TemplateResponse(request, "pages/status.html", _ctx(request))
+
+
+# ===========================================================
+# API Routes (Backend)
+# ===========================================================
+
+@app.get("/api/health", tags=["API"])
 async def health_check():
     return {"status": "healthy", "service": "SwissSecAgent", "version": "0.1.0"}
 
 
-@app.get("/status", tags=["Health"])
+@app.get("/api/status", tags=["API"])
 async def system_status():
-    """查看当前运行模式和各组件状态"""
+    """Runtime mode and component status"""
     from app.utils.vector_store import get_vector_store
     from app.utils.cache import get_cache
 

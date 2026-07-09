@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}智能体集群{% endblock %}
+
+{% block content %}
+
+<div class="page-title">智能体集群</div>
+
+<div class="section">
+    <div class="section-title" style="margin-bottom:14px">场景化安全智能体</div>
+    <div class="agent-grid">
+        <div class="agent-card" style="text-align:left">
+            <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+                <div class="agent-avatar av-ops" style="flex-shrink:0">📝</div>
+                <div style="flex:1">
+                    <div class="agent-name" style="margin-bottom:2px">OpsAgent</div>
+                    <div class="agent-role" style="margin:0">运营智能体</div>
+                </div>
+                <span class="agent-status-badge status-active">运行中</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+                安全报告自动生成。多源数据聚合 → 智能摘要 → 模板渲染 → 定时推送，覆盖日报/周报/合规报告等场景。
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">FR-OPS-001 ~ FR-OPS-005</div>
+        </div>
+
+        <div class="agent-card" style="text-align:left">
+            <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+                <div class="agent-avatar av-detect" style="flex-shrink:0">🔍</div>
+                <div style="flex:1">
+                    <div class="agent-name" style="margin-bottom:2px">DetectAgent</div>
+                    <div class="agent-role" style="margin:0">检测智能体</div>
+                </div>
+                <span class="agent-status-badge status-active">运行中</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+                告警误报剔除。多维特征提取 + 检测GPT二次研判 + 资产上下文关联，目标误报剔除率 ≥ 85%。
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">FR-DET-001 ~ FR-DET-005</div>
+        </div>
+
+        <div class="agent-card" style="text-align:left">
+            <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+                <div class="agent-avatar av-judge" style="flex-shrink:0">⚖</div>
+                <div style="flex:1">
+                    <div class="agent-name" style="margin-bottom:2px">JudgeAgent</div>
+                    <div class="agent-role" style="margin:0">研判智能体</div>
+                </div>
+                <span class="agent-status-badge status-active">运行中</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+                漏洞排查与闭环。漏洞情报接入 → 资产影响面分析 → 修复方案推荐 → 工单流转 → 复扫验证。
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">FR-JDG-001 ~ FR-JDG-005</div>
+        </div>
+
+        <div class="agent-card" style="text-align:left">
+            <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+                <div class="agent-avatar av-response" style="flex-shrink:0">🛡</div>
+                <div style="flex:1">
+                    <div class="agent-name" style="margin-bottom:2px">ResponseAgent</div>
+                    <div class="agent-role" style="margin:0">处置智能体</div>
+                </div>
+                <span class="agent-status-badge status-idle">待命中</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+                自动威胁处置。攻击链还原 → 策略推荐 → 多工具编排 → 分级审批 → 效果验证，MTTR 小时→分钟。
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">FR-RSP-001 ~ FR-RSP-005</div>
+        </div>
+
+        <div class="agent-card" style="text-align:left">
+            <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+                <div class="agent-avatar av-compliance" style="flex-shrink:0">☰</div>
+                <div style="flex:1">
+                    <div class="agent-name" style="margin-bottom:2px">ComplianceAgent</div>
+                    <div class="agent-role" style="margin:0">合规智能体</div>
+                </div>
+                <span class="agent-status-badge status-idle">待命中</span>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+                合规检查自动化。等保2.0/GDPR/ISO 27001 条款向量化 → 基线检查 → 差距分析 → 报告生成。
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">FR-CPL-001 ~ FR-CPL-004</div>
+        </div>
+    </div>
+</div>
+
+<div class="section" style="margin-top:24px">
+    <div class="section-title" style="margin-bottom:14px">SuperAgent 编排引擎</div>
+    <div class="placeholder-card" style="text-align:left;padding:24px">
+        <div style="font-weight:600;font-size:14px;margin-bottom:10px">核心组件</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:2.2">
+            <b>NLU 指令理解</b> — 自然语言 → 结构化意图，实体提取与意图分类<br>
+            <b>CoT 思维链引擎</b> — 逐步推理展示，每一步可追溯可审计<br>
+            <b>Planner 分层规划</b> — 复杂任务拆解为子任务 DAG，拓扑排序执行<br>
+            <b>Tool Hub 工具调度</b> — 基于任务特征自动选择最优工具/Agent<br>
+            <b>ReAct 执行器</b> — Thought → Action → Observation 自主循环<br>
+            <b>Verifier 结果验证</b> — 完整性 + 一致性 + 置信度三重检查
+        </div>
+    </div>
+</div>
+
+{% endblock %}

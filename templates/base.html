@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}仪表盘{% endblock %} — SwissSecAgent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header>
+    <div class="header-left">
+        <div class="header-logo">
+            <span class="icon">🛡️</span> SwissSecAgent<span>·</span>天穹智御
+        </div>
+        <span class="header-badge badge-dev">{{ env_mode }}</span>
+    </div>
+    <div class="header-right">
+        <div class="header-status">
+            <span class="status-dot"></span>
+            <span>系统正常运行中</span>
+        </div>
+        <span id="header-clock" style="font-size:12px;color:#8b949e"></span>
+    </div>
+</header>
+
+<!-- ============ Sidebar ============ -->
+<aside class="sidebar">
+    <div class="sidebar-section">Overview</div>
+    <ul class="sidebar-nav">
+        <li><a href="/" class="active">
+            <span class="sidebar-icon">▦</span> 仪表盘
+        </a></li>
+        <li><a href="/agents">
+            <span class="sidebar-icon">⎔</span> 智能体集群
+            <span class="sidebar-badge">5</span>
+        </a></li>
+    </ul>
+
+    <div class="sidebar-section">安全运营</div>
+    <ul class="sidebar-nav">
+        <li><a href="/alerts">
+            <span class="sidebar-icon">⊡</span> 告警管理
+        </a></li>
+        <li><a href="/vulnerabilities">
+            <span class="sidebar-icon">◈</span> 漏洞管理
+        </a></li>
+        <li><a href="/compliance">
+            <span class="sidebar-icon">☰</span> 合规检查
+        </a></li>
+    </ul>
+
+    <div class="sidebar-section">系统</div>
+    <ul class="sidebar-nav">
+        <li><a href="/knowledge">
+            <span class="sidebar-icon">▤</span> 知识库
+        </a></li>
+        <li><a href="/status-page">
+            <span class="sidebar-icon">⚙</span> 系统状态
+        </a></li>
+        <li><a href="/docs" target="_blank">
+            <span class="sidebar-icon">↗</span> API 文档
+        </a></li>
+    </ul>
+</aside>
+
+<!-- ============ Main Content ============ -->
+<main class="main">
+    {% block content %}{% endblock %}
+</main>
+
+<script src="/static/js/app.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
