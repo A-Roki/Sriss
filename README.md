@@ -1,4 +1,4 @@
-# SwissSecAgent — 天穹·智御
+# SwissSecAgent
 
 面向安全运营的多智能体协同威胁检测与自动响应平台。
 
